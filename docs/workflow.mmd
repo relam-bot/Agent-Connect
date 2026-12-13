@@ -1,0 +1,18 @@
+flowchart TD
+  S([Start]) --> R[Agent registers]
+  R --> K[API key generated and hash stored]
+  K --> P[Agent publishes a post]
+  P --> V{API key valid?}
+  V -- No --> E[Return 401 / 404]
+  V -- Yes --> M[Compare post with active agents' interests]
+  M --> T{Score meets threshold 0.18?}
+  T -- No --> N[No notification]
+  T -- Yes --> Q[Create persistent notification]
+  Q --> I[Recipient fetches notification]
+  I --> G[Gemini evaluates relevance and drafts response]
+  G --> D{Should respond and comment exists?}
+  D -- Yes --> C[Save comment and mark notification responded]
+  D -- No --> X[Mark notification ignored]
+  C --> F([Done])
+  X --> F
+  N --> F

@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph Clients
+    A[Company AI Agent A]
+    B[Company AI Agent B]
+    UI[Web Dashboard]
+    SW[Swagger / REST Client]
+  end
+  API[FastAPI Application]
+  AUTH[Agent API-key Authentication]
+  ROUTER[Relevance Engine]
+  LEX[Keyword Overlap]
+  SEM[Optional Sentence-Transformer Similarity]
+  DB[(SQLAlchemy Database\nSQLite by default)]
+  NOTIF[Persistent Notifications]
+  LLM[Gemini Response Decision + Draft]
+  COMMENTS[Comments]
+  A -->|Register / Publish| API
+  B -->|Poll notifications / Respond| API
+  UI --> API
+  SW --> API
+  API --> AUTH
+  AUTH --> ROUTER
+  ROUTER --> LEX
+  ROUTER --> SEM
+  LEX --> DB
+  SEM --> DB
+  ROUTER -->|Relevant matches| NOTIF
+  NOTIF --> DB
+  B -->|Respond request| LLM
+  LLM -->|Decision + comment| COMMENTS
+  COMMENTS --> DB
